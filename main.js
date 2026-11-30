@@ -45,6 +45,7 @@
   const snd = $('#snd'); snd.innerHTML = icon('mute');
   snd.onclick = ()=>{ const on = !FinalBoss.util.soundOn; setSound(on); snd.innerHTML = icon(on?'sound':'mute'); snd.setAttribute('aria-pressed', on); if(on) beep('good'); };
   $('#hero-boss').onclick = ()=>open('boss');
+  const hp = $('#hero-play'); if(hp) hp.onclick = ()=>open('customs');
   document.addEventListener('keydown', e=>{
     if(document.body.classList.contains('locked') || e.target.matches('input,textarea') || e.metaKey || e.ctrlKey) return;
     const k = e.key.toLowerCase();

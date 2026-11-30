@@ -21,7 +21,9 @@ Version 0.3 · 30 Nov 2026 · status: playable prototype (7 levels + final case)
 ## 3. Architecture
 
 ```
-index.html            one-page shell: hero, ticker, mission, level index, backstories, case file
+index.html            BUILT single file (all CSS/JS inlined): what you deploy
+dev.html              development shell that loads css/ and js/
+tools/build.py        inlines css/ + js/ into index.html
 css/style.css         design tokens + components
 js/icons.js           line-icon set; renders emoji shorthand in level data as SVG icons
 js/core.js            state, HUD, stage overlay, helpers, registerLevel(), endScreen()

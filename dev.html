@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18181b">
+<title>FINAL BOSS — Follow the Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Optional web fonts. Everything falls back to system fonts if offline. -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<noscript><div style="position:fixed;inset:0;z-index:999;background:#0e0e10;color:#ebe7df;display:grid;place-items:center;padding:40px;font:18px/1.5 system-ui;text-align:center">This game needs JavaScript. If you are viewing this on github.com, open the GitHub Pages link instead (Settings → Pages).</div></noscript>
+<div class="topbar">
+  <a class="logo" href="#top">FINAL BOSS <span style="color:var(--dim)">/ FOLLOW THE CHAIN</span></a>
+  <div class="hud" aria-label="Campaign meters" aria-live="polite">
+    <div class="m" title="Integrity: correct, evidence-backed decisions"><span class="lbl">INTEGRITY</span> <span id="h-int" data-v="0">0</span><span class="bar"><i id="hb-int" style="background:var(--mint)"></i></span></div>
+    <div class="m" title="Harm: forced-labor goods that slipped through. Lower is better"><span class="lbl">HARM</span> <span id="h-harm" data-v="0">0</span><span class="bar"><i id="hb-harm" style="background:var(--red)"></i></span></div>
+    <div class="m" title="Pressure: political & commercial backlash"><span class="lbl">PRESSURE</span> <span id="h-pr" data-v="0">0</span><span class="bar"><i id="hb-pr" style="background:var(--sun)"></i></span></div>
+    <div class="m" title="Evidence. Every 3 = +1 subpoena against the boss"><span class="lbl">EVIDENCE</span> <span id="h-ev" data-v="0">0</span></div>
+    <button class="m snd" id="snd" aria-label="Toggle sound" aria-pressed="false"></button>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <header class="wrap hero">
+    <div>
+      <span class="kicker">Ethical Tech CoLab · Fall 2026 · Final in-class experience</span>
+      <h1>Follow<br>the <i>chain.</i></h1>
+      <span class="dek">An investigative game in eight parts</span>
+      <p class="lead">Behind everyday goods are supply chains that cross borders, refineries, and shell companies. Play as customs officers, journalists, compliance analysts, and negotiators to find out where forced labor and illicit money hide, and who profits.</p>
+      <div class="ctas">
+        <button class="btn btn-lime" id="hero-play">▶ Play now: first case</button>
+        <a class="btn" href="#levels">Choose a level</a>
+        <button class="btn btn-ghost" id="hero-boss">Final case</button>
+      </div>
+      <div class="keys"><span><kbd>S</kbd>Levels</span><span><kbd>A</kbd>Warm-up</span><span><kbd>B</kbd>Final case</span></div>
+    </div>
+    <figure class="figure" style="margin:0">
+      <div class="legend"><span><i style="background:var(--muted)"></i>Trade flow</span><span><i style="background:var(--red)"></i>Flagged</span><span><i style="background:var(--lime)"></i>Hub</span></div>
+      <canvas id="flows" width="1200" height="860" aria-label="Animated map of simulated trade flows between fictional places"></canvas>
+      <figcaption class="cap"><span>Fig. 1: Simulated flows</span><span>All entities fictional</span></figcaption>
+    </figure>
+  </header>
+
+  <div class="band"><div class="track" id="band1"></div></div>
+
+  <!-- MISSION -->
+  <section class="wrap">
+    <span class="kicker reveal">THE MISSION</span>
+    <p class="big-statement reveal">Forced labor rarely looks like chains. It looks like <em>paperwork</em>, debt, and a locked gate.</p>
+    <p class="muted reveal" style="max-width:640px;font-size:19px">Every level teaches one real investigative skill. Every red flag you find becomes evidence. Use it all against <b>Hydra Holdings</b>, a conglomerate hidden behind shell companies.</p>
+    <div class="toolkit">
+      <div class="tool reveal"><div class="ti" data-i="flag"></div><h4>11 ILO indicators</h4><p class="muted">The checklist used to spot forced labor, from debt bondage to confiscated passports.</p></div>
+      <div class="tool reveal"><div class="ti" data-i="layers"></div><h4>Tier mapping</h4><p class="muted">From the brand (Tier 0) down to the raw material, where visibility disappears.</p></div>
+      <div class="tool reveal"><div class="ti" data-i="gold"></div><h4>OECD 5-step</h4><p class="muted">The due-diligence framework for minerals from conflict-affected areas.</p></div>
+      <div class="tool reveal"><div class="ti" data-i="network"></div><h4>Beneficial ownership</h4><p class="muted">Shells, nominees, and trusts, and how investigators get past them.</p></div>
+    </div>
+  </section>
+
+  <div class="band alt"><div class="track" id="band2"></div></div>
+
+  <!-- LEVELS -->
+  <section class="wrap" id="levels">
+    <span class="kicker reveal">SELECT LEVEL</span>
+    <h2 class="big-statement reveal">Seven investigations. <em>One network.</em></h2>
+    <p class="muted reveal">Play in any order. Levels marked <span class="chip" style="color:var(--lime);border-color:var(--lime)">Feeds final case</span> pass evidence and leads into the final case.</p>
+    <div class="levels" id="level-list"></div>
+  </section>
+
+  <!-- BACKSTORIES -->
+  <section class="wrap" id="backstories">
+    <span class="kicker reveal">The real backstory</span>
+    <h2 class="big-statement reveal">The names are invented. <em>The patterns are not.</em></h2>
+    <p class="muted reveal" style="max-width:720px">Every company and person in the game is fictional, so nobody real is accused. But each level is built on a documented case. Finish a level to see its backstory, or read them all here. Sources are linked, and several cases are still ongoing.</p>
+    <div id="bs-list" style="margin-top:28px"></div>
+  </section>
+
+  <!-- LOCKER -->
+  <section class="wrap" id="locker">
+    <span class="kicker reveal">EVIDENCE LOCKER</span>
+    <h2 class="reveal" style="font-size:clamp(32px,4vw,50px)">Case file</h2>
+    <p class="muted reveal" id="bonus-line">Every 3 pieces of evidence = +1 subpoena in the final case.</p>
+    <div class="locker" id="locker-grid"><p class="empty-note">No evidence filed yet.</p></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="say">Who <span>benefits?</span></div>
+  <p class="muted" style="max-width:640px">Prototype by the Ethical Tech CoLab, Fall 2026. All companies, people, places, and vessels are <b>fictional</b>. Mechanics are inspired by real forced-labor import bans, the ILO indicators of forced labor, OECD due-diligence guidance, and public investigations (see <code>docs/</code>).</p>
+  <div class="row" style="margin-top:18px"><a class="btn btn-sm" href="https://github.com/Ethical-Tech-CoLab/final-boss-fall-2026">GitHub →</a><a class="btn btn-sm" href="#top">Back to top ↑</a></div>
+  <div class="bas">Final Boss · Ethical Tech CoLab · 2026</div>
+</footer>
+
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/realworld.js"></script>
+<script src="js/levels/bingo.js"></script>
+<script src="js/levels/customs.js"></script>
+<script src="js/levels/tiers.js"></script>
+<script src="js/levels/refinery.js"></script>
+<script src="js/levels/summit.js"></script>
+<script src="js/levels/shirt.js"></script>
+<script src="js/levels/town.js"></script>
+<script src="js/levels/boss.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

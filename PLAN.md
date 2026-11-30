@@ -23,7 +23,9 @@ gh repo create final-boss-ideas --public --source=. --push
 # git remote add origin https://github.com/<you>/final-boss-ideas.git && git push -u origin main
 ```
 
-Turn on **Settings → Pages → Deploy from branch → main / root** to get a playable link, and submit the repo URL.
+Turn on **Settings → Pages → Deploy from a branch → main / (root)** to get a playable link (github.com itself only shows the code). Submit the repo URL and the Pages link.
+
+**Uploading through the GitHub website instead?** `index.html` is self-contained, so *Add file → Upload files → index.html* is enough to make the game work. Upload the rest (docs, source) for the full repo.
 
 ## 3. Moving into the Lab repo (in class)
 

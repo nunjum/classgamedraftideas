@@ -5,7 +5,20 @@
 A co-op investigation game about **supply chains, geopolitics, forced labor, and transnational crime**. Players inspect shipments, trace suppliers tier by tier, and finally take on **Hydra Holdings**, a fictional conglomerate hidden behind shell companies.
 
 ## ▶ Play it
-Open `index.html` in any modern browser. There's no install or build step, and it works offline (fonts fall back to system fonts). You can also turn on GitHub Pages for a shareable link.
+
+**`index.html` is a single self-contained file**: all styles and code are built in. Double-click it to play locally, even without the other folders.
+
+### Put it online (GitHub Pages)
+github.com only *shows the code* of an HTML file; it doesn't run it. To play in the browser:
+1. Upload `index.html` (or the whole repo) to your GitHub repo.
+2. Go to **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**.
+3. After about a minute, your game is live at `https://<your-username>.github.io/<repo-name>/`.
+
+### Editing
+The readable source lives in `css/`, `js/` and `dev.html`. Open `dev.html` while you edit, then rebuild the single file:
+```bash
+python3 tools/build.py     # regenerates index.html
+```
 
 The site is one scrolling page in an editorial, investigative style: serif headlines, small monospace labels, thin line icons, and a muted palette. The hero is an animated map of simulated trade flows, followed by ticker strips, a numbered level index, a live meter bar, and a case file of evidence. Each level opens in a slide-up panel. Keyboard: `S` levels, `A` warm-up, `B` final case.
 
@@ -27,7 +40,9 @@ Levels 04 *The Fee* and 08 *Shadow Fleet Radar* are open team slots.
 
 ### Code layout
 ```
-index.html          page shell (hero, bands, level list, locker)
+index.html          BUILT single-file game (generated; don't edit by hand)
+dev.html            page shell for development (loads css/ and js/)
+tools/build.py      inlines css/ + js/ into index.html
 css/style.css       design system
 js/icons.js         line-icon set; renders emoji shorthand in level data as SVG icons
 js/realworld.js     real backstory + sources for each level
@@ -35,7 +50,7 @@ js/core.js          state, HUD, stage overlay, animation helpers, registerLevel(
 js/main.js          home page: level list, console screen, reveal-on-scroll
 js/levels/*.js      one file per level; each calls FinalBoss.registerLevel({...})
 ```
-Adding a level means creating one file in `js/levels/`, adding a `<script>` tag, and calling `registerLevel({ id, num, order, title, blurb, mount(root, api) })`. Call `api.finish()` when the player is done.
+Adding a level means creating one file in `js/levels/`, adding a `<script>` tag to `dev.html`, running `tools/build.py`, and calling `registerLevel({ id, num, order, title, blurb, mount(root, api) })`. Call `api.finish()` when the player is done.
 
 ## 📁 Docs
 | File | What's in it |
